@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log in — FinTec </title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:   #0B1437; --navy2: #111C44; --indigo: #4F46E5; --indigo2: #6366F1;
+      --mint:   #10B981; --white: #F8FAFF; --slate:  #64748B; --slate2: #94A3B8;
+      --border: rgba(255,255,255,0.08); --glass: rgba(255,255,255,0.04);
+      --error:  #F43F5E;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--navy); color: var(--white);
+      min-height: 100vh; display: flex;
+    }
+    /* Left panel */
+    .left-panel {
+      flex: 1; display: none; align-items: center; justify-content: center;
+      background: linear-gradient(145deg, #0D1547 0%, #0B1437 100%);
+      border-right: 1px solid var(--border);
+      position: relative; overflow: hidden; padding: 3rem;
+    }
+    @media(min-width:900px){ .left-panel { display: flex; } }
+    .orb {
+      position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.2;
+      animation: drift 10s ease-in-out infinite alternate;
+    }
+    .orb-a { width: 380px; height: 380px; background: var(--indigo); top: -80px; left: -80px; }
+    .orb-b { width: 280px; height: 280px; background: var(--mint); bottom: -60px; right: -40px; animation-delay: -5s; }
+    @keyframes drift { from{transform:translate(0,0)} to{transform:translate(20px,15px)} }
+    .panel-content { position: relative; z-index: 1; max-width: 400px; }
+    .panel-logo { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 2.5rem; }
+    .panel-logo span { color: var(--indigo2); }
+    .panel-content h2 { font-size: 2rem; font-weight: 800; letter-spacing: -1px; line-height: 1.2; margin-bottom: 1rem; }
+    .panel-content p { color: var(--slate2); font-size: 0.95rem; line-height: 1.7; margin-bottom: 2.5rem; }
+    .testimonial {
+      background: var(--glass); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.25rem 1.5rem;
+    }
+    .testimonial blockquote { font-size: 0.9rem; color: var(--slate2); line-height: 1.6; margin-bottom: 0.75rem; font-style: italic; }
+    .testimonial-author { font-size: 0.8rem; font-weight: 700; color: var(--white); }
+    .testimonial-role { font-size: 0.75rem; color: var(--slate); }
+
+    /* Right panel — form */
+    .right-panel {
+      flex: 0 0 100%; max-width: 100%;
+      display: flex; align-items: center; justify-content: center;
+      padding: 2rem 1.5rem;
+    }
+    @media(min-width:900px){ .right-panel { flex: 0 0 480px; max-width: 480px; } }
+    .form-box { width: 100%; max-width: 400px; }
+    .form-logo { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 2.5rem; display: block; text-decoration: none; color: var(--white); }
+    .form-logo span { color: var(--indigo2); }
+    .form-box h1 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 0.4rem; }
+    .form-box .subtitle { font-size: 0.875rem; color: var(--slate2); margin-bottom: 2rem; }
+    .form-box .subtitle a { color: var(--indigo2); text-decoration: none; font-weight: 600; }
+
+    .form-group { margin-bottom: 1.25rem; }
+    label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--slate2); margin-bottom: 0.5rem; letter-spacing: 0.3px; }
+    input[type="email"], input[type="password"], input[type="text"] {
+      width: 100%; background: var(--glass); border: 1px solid var(--border);
+      border-radius: 10px; padding: 0.8rem 1rem; color: var(--white);
+      font-family: inherit; font-size: 0.9rem; outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    input::placeholder { color: var(--slate); }
+    input:focus { border-color: var(--indigo2); background: rgba(99,102,241,0.06); }
+    .input-wrap { position: relative; }
+    .toggle-pw {
+      position: absolute; right: 0.9rem; top: 50%; transform: translateY(-50%);
+      cursor: pointer; font-size: 1rem; color: var(--slate); user-select: none;
+      background: none; border: none; padding: 0;
+    }
+    .row-between { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+    .remember { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: var(--slate2); cursor: pointer; }
+    .remember input { width: auto; accent-color: var(--indigo2); }
+    .forgot { font-size: 0.8rem; color: var(--indigo2); text-decoration: none; font-weight: 600; }
+    .forgot:hover { text-decoration: underline; }
+
+    .btn-submit {
+      width: 100%; background: var(--indigo); border: none; color: var(--white);
+      padding: 0.9rem; border-radius: 10px; font-family: inherit; font-size: 0.95rem;
+      font-weight: 700; cursor: pointer; transition: all 0.2s; letter-spacing: 0.2px;
+    }
+    .btn-submit:hover { background: var(--indigo2); transform: translateY(-1px); }
+    .btn-submit:active { transform: translateY(0); }
+    .btn-submit.loading { opacity: 0.7; pointer-events: none; }
+
+    .divider { display: flex; align-items: center; gap: 0.75rem; margin: 1.5rem 0; }
+    .divider::before, .divider::after { content:''; flex:1; height:1px; background: var(--border); }
+    .divider span { font-size: 0.75rem; color: var(--slate); white-space: nowrap; }
+
+    .error-msg {
+      background: rgba(244,63,94,0.1); border: 1px solid rgba(244,63,94,0.3);
+      color: var(--error); border-radius: 8px; padding: 0.7rem 1rem;
+      font-size: 0.82rem; margin-bottom: 1.25rem; display: none;
+    }
+    .error-msg.show { display: block; }
+
+    .demo-hint {
+      background: rgba(79,70,229,0.08); border: 1px solid rgba(99,102,241,0.2);
+      border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 1.5rem;
+      font-size: 0.8rem; color: var(--slate2); line-height: 1.5;
+    }
+    .demo-hint strong { color: var(--indigo2); }
+  </style>
+</head>
+<body>
+
+<!-- Left decorative panel -->
+<div class="left-panel">
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+  <div class="panel-content">
+    <div class="panel-logo">Fin<span>Tec</span></div>
+    <h2>Welcome back to financial clarity</h2>
+    <p>Every great financial journey starts with knowing where you stand. FinTec gives you that clarity — instantly.</p>
+    <div class="testimonial">
+      <blockquote>"FinTec helped me save PKR 15,000 in the first month just by showing me where my money was going."</blockquote>
+      <div class="testimonial-author">Ayesha Tariq</div>
+      <div class="testimonial-role">Freelance Designer, Lahore</div>
+    </div>
+  </div>
+</div>
+
+<!-- Right form panel -->
+<div class="right-panel">
+  <div class="form-box">
+    <a href="index.html" class="form-logo">Fin<span>Tec</span></a>
+    <h1>Log in</h1>
+    <p class="subtitle">Don't have an account? <a href="register.html">Create one free →</a></p>
+
+    <div class="demo-hint">
+      <strong>Demo credentials:</strong><br>
+      Email: <strong>demo@FinTec.pk</strong> · Password: <strong>demo1234</strong>
+    </div>
+
+    <div class="error-msg" id="errorMsg">Incorrect email or password. Please try again.</div>
+
+    <div class="form-group">
+      <label for="email">Email address</label>
+      <input type="email" id="email" placeholder="you@example.com" autocomplete="email" />
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <div class="input-wrap">
+        <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" />
+        <button class="toggle-pw" id="togglePw" type="button" aria-label="Show password">👁</button>
+      </div>
+    </div>
+
+    <div class="row-between">
+      <label class="remember">
+        <input type="checkbox" id="remember" /> Remember me
+      </label>
+      <a href="#" class="forgot">Forgot password?</a>
+    </div>
+
+    <button class="btn-submit" id="loginBtn" onclick="handleLogin()">Log in to FinTec</button>
+
+    <div class="divider"><span>or continue with</span></div>
+
+    <div style="display:flex;gap:0.75rem">
+      <button class="btn-submit" style="background:rgba(255,255,255,0.06);border:1px solid var(--border);font-size:0.85rem;font-weight:600" onclick="handleLogin()">
+        🇬 Google
+      </button>
+      <button class="btn-submit" style="background:rgba(255,255,255,0.06);border:1px solid var(--border);font-size:0.85rem;font-weight:600" onclick="handleLogin()">
+        📱 Phone
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Toggle password visibility
+  document.getElementById('togglePw').addEventListener('click', function() {
+    const pw = document.getElementById('password');
+    pw.type = pw.type === 'password' ? 'text' : 'password';
+    this.textContent = pw.type === 'password' ? '👁' : '🙈';
+  });
+
+  function handleLogin() {
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const btn = document.getElementById('loginBtn');
+    const errorMsg = document.getElementById('errorMsg');
+
+    errorMsg.classList.remove('show');
+
+    // Basic validation
+    if (!email || !password) {
+      errorMsg.textContent = 'Please enter your email and password.';
+      errorMsg.classList.add('show');
+      return;
+    }
+
+    btn.textContent = 'Logging in…';
+    btn.classList.add('loading');
+
+    setTimeout(() => {
+      // Demo credentials check
+      if (email === 'demo@FinTec.pk' && password === 'demo1234') {
+        localStorage.setItem('FinTec_user', JSON.stringify({ name: 'Demo User', email }));
+        window.location.href = 'dashboard.html';
+      } else {
+        btn.textContent = 'Log in to FinTec';
+        btn.classList.remove('loading');
+        errorMsg.textContent = 'Incorrect email or password. Use demo@FinTec.pk / demo1234';
+        errorMsg.classList.add('show');
+      }
+    }, 1200);
+  }
+
+  // Allow Enter key
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter') handleLogin();
+  });
+</script>
+</body>
+</html>

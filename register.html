@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — FinTec</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:   #0B1437; --navy2: #111C44; --indigo: #4F46E5; --indigo2: #6366F1;
+      --mint:   #10B981; --amber: #F59E0B; --white: #F8FAFF;
+      --slate:  #64748B; --slate2: #94A3B8;
+      --border: rgba(255,255,255,0.08); --glass: rgba(255,255,255,0.04);
+      --error:  #F43F5E; --success: #10B981;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--navy); color: var(--white);
+      min-height: 100vh; display: flex;
+    }
+    .left-panel {
+      flex: 1; display: none; align-items: center; justify-content: center;
+      background: linear-gradient(145deg, #0D1547 0%, #0B1437 100%);
+      border-right: 1px solid var(--border);
+      position: relative; overflow: hidden; padding: 3rem;
+    }
+    @media(min-width:900px){ .left-panel { display: flex; } }
+    .orb {
+      position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.18;
+      animation: drift 10s ease-in-out infinite alternate;
+    }
+    .orb-a { width: 400px; height: 400px; background: var(--mint); top: -100px; right: -60px; }
+    .orb-b { width: 300px; height: 300px; background: var(--amber); bottom: -60px; left: -40px; animation-delay: -5s; }
+    @keyframes drift { from{transform:translate(0,0)} to{transform:translate(20px,15px)} }
+    .panel-content { position: relative; z-index: 1; max-width: 400px; }
+    .panel-logo { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 2.5rem; }
+    .panel-logo span { color: var(--indigo2); }
+    .panel-content h2 { font-size: 2rem; font-weight: 800; letter-spacing: -1px; line-height: 1.2; margin-bottom: 1rem; }
+    .panel-content p { color: var(--slate2); font-size: 0.95rem; line-height: 1.7; margin-bottom: 2rem; }
+    .benefits { list-style: none; display: flex; flex-direction: column; gap: 0.85rem; }
+    .benefits li { display: flex; align-items: flex-start; gap: 0.75rem; font-size: 0.875rem; color: var(--slate2); }
+    .benefits li::before { content: '✓'; background: rgba(16,185,129,0.15); color: var(--mint); width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 800; flex-shrink: 0; margin-top: 1px; }
+
+    /* Form panel */
+    .right-panel {
+      flex: 0 0 100%; max-width: 100%;
+      display: flex; align-items: center; justify-content: center;
+      padding: 2rem 1.5rem; overflow-y: auto;
+    }
+    @media(min-width:900px){ .right-panel { flex: 0 0 520px; max-width: 520px; } }
+    .form-box { width: 100%; max-width: 420px; padding: 1rem 0; }
+    .form-logo { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 2rem; display: block; text-decoration: none; color: var(--white); }
+    .form-logo span { color: var(--indigo2); }
+    .form-box h1 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 0.4rem; }
+    .subtitle { font-size: 0.875rem; color: var(--slate2); margin-bottom: 1.75rem; }
+    .subtitle a { color: var(--indigo2); text-decoration: none; font-weight: 600; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media(max-width:480px){ .form-row { grid-template-columns: 1fr; } }
+    .form-group { margin-bottom: 1.1rem; }
+    label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--slate2); margin-bottom: 0.45rem; letter-spacing: 0.3px; }
+    input[type="text"], input[type="email"], input[type="password"], select {
+      width: 100%; background: var(--glass); border: 1px solid var(--border);
+      border-radius: 10px; padding: 0.78rem 1rem; color: var(--white);
+      font-family: inherit; font-size: 0.88rem; outline: none;
+      transition: border-color 0.2s, background 0.2s; appearance: none;
+    }
+    select option { background: var(--navy2); color: var(--white); }
+    input::placeholder { color: var(--slate); }
+    input:focus, select:focus { border-color: var(--indigo2); background: rgba(99,102,241,0.06); }
+    input.invalid { border-color: var(--error); }
+    .field-hint { font-size: 0.75rem; color: var(--slate); margin-top: 0.3rem; }
+    .field-hint.error { color: var(--error); }
+
+    /* Password strength */
+    .pw-strength { margin-top: 0.5rem; }
+    .strength-bar { display: flex; gap: 3px; margin-bottom: 0.3rem; }
+    .strength-seg { flex: 1; height: 3px; border-radius: 2px; background: var(--border); transition: background 0.3s; }
+    .strength-seg.weak   { background: var(--error); }
+    .strength-seg.fair   { background: var(--amber); }
+    .strength-seg.strong { background: var(--mint); }
+    .strength-label { font-size: 0.73rem; color: var(--slate); }
+
+    .input-wrap { position: relative; }
+    .toggle-pw { position: absolute; right: 0.9rem; top: 50%; transform: translateY(-50%); cursor: pointer; font-size: 1rem; color: var(--slate); background: none; border: none; padding: 0; }
+
+    .terms { display: flex; align-items: flex-start; gap: 0.6rem; margin: 1.25rem 0; font-size: 0.8rem; color: var(--slate2); line-height: 1.5; }
+    .terms input { width: auto; accent-color: var(--indigo2); margin-top: 2px; flex-shrink: 0; }
+    .terms a { color: var(--indigo2); text-decoration: none; font-weight: 600; }
+
+    .btn-submit {
+      width: 100%; background: var(--indigo); border: none; color: var(--white);
+      padding: 0.9rem; border-radius: 10px; font-family: inherit; font-size: 0.95rem;
+      font-weight: 700; cursor: pointer; transition: all 0.2s;
+    }
+    .btn-submit:hover { background: var(--indigo2); transform: translateY(-1px); }
+    .btn-submit.loading { opacity: 0.7; pointer-events: none; }
+
+    .error-banner {
+      background: rgba(244,63,94,0.1); border: 1px solid rgba(244,63,94,0.3);
+      color: var(--error); border-radius: 8px; padding: 0.7rem 1rem;
+      font-size: 0.82rem; margin-bottom: 1rem; display: none;
+    }
+    .error-banner.show { display: block; }
+
+    /* Step progress */
+    .steps-indicator { display: flex; align-items: center; gap: 0; margin-bottom: 2rem; }
+    .step-dot { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; border: 2px solid var(--border); color: var(--slate); background: transparent; transition: all 0.3s; flex-shrink: 0; }
+    .step-dot.active { border-color: var(--indigo2); color: var(--indigo2); background: rgba(99,102,241,0.1); }
+    .step-dot.done { border-color: var(--mint); background: rgba(16,185,129,0.15); color: var(--mint); }
+    .step-line { flex: 1; height: 2px; background: var(--border); transition: background 0.3s; }
+    .step-line.done { background: var(--mint); }
+    .step-labels { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--slate); margin-top: 0.4rem; margin-bottom: 1.75rem; }
+  </style>
+</head>
+<body>
+
+<div class="left-panel">
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+  <div class="panel-content">
+    <div class="panel-logo">Fin<span>Tec</span></div>
+    <h2>Start your financial journey today</h2>
+    <p>Join thousands of Pakistanis who've taken control of their spending with FinTec's smart tools.</p>
+    <ul class="benefits">
+      <li>Free forever — no credit card needed</li>
+      <li>Track income, expenses & savings goals in one place</li>
+      <li>AI-powered insights that adapt to your habits</li>
+      <li>Visual analytics to spot spending patterns instantly</li>
+      <li>Your data stays private — never sold, never shared</li>
+    </ul>
+  </div>
+</div>
+
+<div class="right-panel">
+  <div class="form-box">
+    <a href="index.html" class="form-logo">Fin<span>Tec</span></a>
+    <h1>Create your account</h1>
+    <p class="subtitle">Already have an account? <a href="login.html">Log in →</a></p>
+
+    <!-- Step indicator -->
+    <div class="steps-indicator">
+      <div class="step-dot active" id="dot1">1</div>
+      <div class="step-line" id="line1"></div>
+      <div class="step-dot" id="dot2">2</div>
+      <div class="step-line" id="line2"></div>
+      <div class="step-dot" id="dot3">✓</div>
+    </div>
+    <div class="step-labels">
+      <span>Your details</span>
+      <span>Password</span>
+      <span>Done</span>
+    </div>
+
+    <div class="error-banner" id="errorBanner"></div>
+
+    <!-- Step 1: Personal info -->
+    <div id="step1">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fname">First name</label>
+          <input type="text" id="fname" placeholder="Ali" />
+        </div>
+        <div class="form-group">
+          <label for="lname">Last name</label>
+          <input type="text" id="lname" placeholder="Hassan" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="email">Email address</label>
+        <input type="email" id="email" placeholder="you@example.com" />
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone number (optional)</label>
+        <input type="text" id="phone" placeholder="+92 300 0000000" />
+      </div>
+      <div class="form-group">
+        <label for="currency">Primary currency</label>
+        <select id="currency">
+          <option value="PKR">🇵🇰 Pakistani Rupee (PKR)</option>
+          <option value="USD">🇺🇸 US Dollar (USD)</option>
+          <option value="EUR">🇪🇺 Euro (EUR)</option>
+          <option value="GBP">🇬🇧 British Pound (GBP)</option>
+          <option value="AED">🇦🇪 UAE Dirham (AED)</option>
+          <option value="SAR">🇸🇦 Saudi Riyal (SAR)</option>
+        </select>
+      </div>
+      <button class="btn-submit" onclick="goStep2()">Continue →</button>
+    </div>
+
+    <!-- Step 2: Password -->
+    <div id="step2" style="display:none">
+      <div class="form-group">
+        <label for="password">Create a password</label>
+        <div class="input-wrap">
+          <input type="password" id="password" placeholder="At least 8 characters" oninput="checkStrength()" />
+          <button class="toggle-pw" id="togglePw1" type="button" onclick="togglePw('password','togglePw1')">👁</button>
+        </div>
+        <div class="pw-strength">
+          <div class="strength-bar">
+            <div class="strength-seg" id="seg1"></div>
+            <div class="strength-seg" id="seg2"></div>
+            <div class="strength-seg" id="seg3"></div>
+            <div class="strength-seg" id="seg4"></div>
+          </div>
+          <span class="strength-label" id="strengthLabel">Enter a password</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="confirm">Confirm password</label>
+        <div class="input-wrap">
+          <input type="password" id="confirm" placeholder="Repeat your password" />
+          <button class="toggle-pw" id="togglePw2" type="button" onclick="togglePw('confirm','togglePw2')">👁</button>
+        </div>
+      </div>
+      <label class="terms">
+        <input type="checkbox" id="agreeTerms" />
+        <span>I agree to FinTec's <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></span>
+      </label>
+      <button class="btn-submit" id="registerBtn" onclick="handleRegister()">Create my account</button>
+      <div style="text-align:center;margin-top:1rem">
+        <button style="background:none;border:none;color:var(--slate2);font-family:inherit;font-size:0.82rem;cursor:pointer" onclick="backStep1()">← Back</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function goStep2() {
+    const fname = document.getElementById('fname').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const banner = document.getElementById('errorBanner');
+    if (!fname || !email) {
+      banner.textContent = 'Please fill in your name and email address.';
+      banner.classList.add('show');
+      return;
+    }
+    if (!/\S+@\S+\.\S+/.test(email)) {
+      banner.textContent = 'Please enter a valid email address.';
+      banner.classList.add('show');
+      return;
+    }
+    banner.classList.remove('show');
+    document.getElementById('step1').style.display = 'none';
+    document.getElementById('step2').style.display = 'block';
+    document.getElementById('dot1').className = 'step-dot done';
+    document.getElementById('dot1').textContent = '✓';
+    document.getElementById('line1').className = 'step-line done';
+    document.getElementById('dot2').className = 'step-dot active';
+  }
+
+  function backStep1() {
+    document.getElementById('step2').style.display = 'none';
+    document.getElementById('step1').style.display = 'block';
+    document.getElementById('dot1').className = 'step-dot active';
+    document.getElementById('dot1').textContent = '1';
+    document.getElementById('line1').className = 'step-line';
+    document.getElementById('dot2').className = 'step-dot';
+  }
+
+  function checkStrength() {
+    const pw = document.getElementById('password').value;
+    const segs = [1,2,3,4].map(i => document.getElementById('seg'+i));
+    const label = document.getElementById('strengthLabel');
+    segs.forEach(s => { s.className = 'strength-seg'; });
+    if (pw.length === 0) { label.textContent = 'Enter a password'; return; }
+    let score = 0;
+    if (pw.length >= 8) score++;
+    if (/[A-Z]/.test(pw)) score++;
+    if (/[0-9]/.test(pw)) score++;
+    if (/[^A-Za-z0-9]/.test(pw)) score++;
+    const labels = ['','Too short','Weak','Fair','Strong'];
+    const classes = ['','weak','weak','fair','strong'];
+    for (let i = 0; i < score; i++) segs[i].classList.add(classes[score]);
+    label.textContent = labels[score] || 'Enter a password';
+    label.style.color = score <= 1 ? 'var(--error)' : score === 2 ? 'var(--amber)' : score === 3 ? 'var(--amber)' : 'var(--mint)';
+  }
+
+  function togglePw(inputId, btnId) {
+    const inp = document.getElementById(inputId);
+    const btn = document.getElementById(btnId);
+    inp.type = inp.type === 'password' ? 'text' : 'password';
+    btn.textContent = inp.type === 'password' ? '👁' : '🙈';
+  }
+
+  function handleRegister() {
+    const pw = document.getElementById('password').value;
+    const confirm = document.getElementById('confirm').value;
+    const agree = document.getElementById('agreeTerms').checked;
+    const banner = document.getElementById('errorBanner');
+    const btn = document.getElementById('registerBtn');
+
+    if (pw.length < 8) {
+      banner.textContent = 'Password must be at least 8 characters.';
+      banner.classList.add('show'); return;
+    }
+    if (pw !== confirm) {
+      banner.textContent = 'Passwords do not match.';
+      banner.classList.add('show'); return;
+    }
+    if (!agree) {
+      banner.textContent = 'Please agree to the Terms of Service to continue.';
+      banner.classList.add('show'); return;
+    }
+    banner.classList.remove('show');
+    btn.textContent = 'Creating account…';
+    btn.classList.add('loading');
+
+    setTimeout(() => {
+      const user = {
+        name: document.getElementById('fname').value + ' ' + document.getElementById('lname').value,
+        email: document.getElementById('email').value,
+        currency: document.getElementById('currency').value
+      };
+      localStorage.setItem('FinTec_user', JSON.stringify(user));
+      document.getElementById('dot2').className = 'step-dot done';
+      document.getElementById('line2').className = 'step-line done';
+      document.getElementById('dot3').className = 'step-dot done';
+      btn.textContent = '✓ Account created! Redirecting…';
+      setTimeout(() => { window.location.href = 'dashboard.html'; }, 700);
+    }, 1300);
+  }
+</script>
+</body>
+</html>
